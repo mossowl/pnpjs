@@ -29,12 +29,12 @@ export default async function getValidUser(ignoreCache = false, ...selects: stri
 
         } catch (e) {
             cachedValidUser = null;
-            Logger.write(`Calendar-beforeAll: Failed looking up user '${testUserName}'`, LogLevel.Verbose);
+            Logger.write(`getValidUser: Failed looking up user '${testUserName}'`, LogLevel.Verbose);
         }
     }
 
     if (cachedValidUser === null) {
-        throw Error(`Could not find a valid user in the first ${usersToCheck} results.`);
+        throw Error(`getValidUser: Could not find a valid user in the first ${usersToCheck} results.`);
     }
 
     return cachedValidUser;
