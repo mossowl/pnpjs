@@ -4,7 +4,7 @@ import { Queryable2, InjectHeaders, Caching, HttpRequestError, createBatch, PnPL
 import { NodeFetchWithRetry, MSAL, Proxy, NodeFetch } from "@pnp/nodejs";
 import { combine, isFunc, getHashCode, PnPClientStorage, dateAdd } from "@pnp/common";
 import { DefaultParse, JSONParse, TextParse } from "@pnp/queryable";
-import { sp } from "@pnp/sp/rest.js";
+import { sp2, SPRest2 } from "@pnp/sp";
 
 declare var process: { exit(code?: number): void };
 
