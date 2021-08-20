@@ -39,6 +39,7 @@ tag.getClientTag = (h: Headers, deleteFromCollection = true): string => {
     return "";
 };
 tag.configure = <T>(o: T, name: string): T => {
+    // TODO:: we need to set this up as a pre observer that handles doing this
     return o; // .configure(headers({ "X-PnPjs-Tracking": name }));
 };
 tag.isTagged = <T>(o: T): boolean => {
