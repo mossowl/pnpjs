@@ -9,7 +9,7 @@ export interface ISPBrowserProps {
 
 export function SPBrowser(props?: ISPBrowserProps): TimelinePipe<Queryable> {
 
-    if (props.baseUrl && !isUrlAbsolute(props.baseUrl)) {
+    if (props?.baseUrl && !isUrlAbsolute(props.baseUrl)) {
         throw Error("SPBrowser props.baseUrl must be absolute when supplied.");
     }
 
@@ -22,15 +22,18 @@ export function SPBrowser(props?: ISPBrowserProps): TimelinePipe<Queryable> {
             DefaultParse(),
             RequestDigest());
 
-        // we want to fix up the url first
-        instance.on.pre.prepend(async (url, init, result) => {
+        if (isUrlAbsolute(props?.baseUrl)) {
 
-            if (!isUrlAbsolute(url) && isUrlAbsolute(props.baseUrl)) {
-                url = combine(props.baseUrl, url);
-            }
+            // we want to fix up the url first
+            instance.on.pre.prepend(async (url, init, result) => {
 
-            return [url, init, result];
-        });
+                if (!isUrlAbsolute(url)) {
+                    url = combine(props.baseUrl, url);
+                }
+
+                return [url, init, result];
+            });
+        }
 
         return instance;
     };
