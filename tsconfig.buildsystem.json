@@ -11,7 +11,8 @@
         "allowSyntheticDefaultImports": true
     },
     "include": [
-        "buildsystem-config.ts"
+        "buildsystem-config.ts",
+        "buildsystem-config2.ts"
     ],
     "exclude": []
 }
